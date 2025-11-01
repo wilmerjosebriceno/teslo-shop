@@ -74,5 +74,3 @@ app.useGlobalPipes(
    })
 ); 
 ```
-
-puta madre 
