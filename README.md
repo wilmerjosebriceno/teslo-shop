@@ -72,5 +72,5 @@ app.useGlobalPipes(
      whitelist: true,
      forbidNonWhitelisted: true,
    })
-);
+); 
 ```

@@ -6,7 +6,7 @@ import { CommonModule } from './common/common.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot(), //Manejo de Variables de Entorno 
+    ConfigModule.forRoot(),   //Manejo de Variables de Entorno 
     TypeOrmModule.forRoot({
        type: 'postgres',
        host: process.env.DB_HOST,
