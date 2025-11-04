@@ -1,4 +1,4 @@
-import { BeforeInsert, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { BeforeInsert, BeforeUpdate, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity() // Decorador
 export class Product {
@@ -41,6 +41,16 @@ export class Product {
     })
     gender : string;
 
+    @Column({
+        type: 'text',
+        array :true,
+        nullable : true,
+        default: [] 
+    })
+    tag : string[];
+
+
+    @BeforeUpdate()
     @BeforeInsert()
     checkSlug(){
        
@@ -53,5 +63,6 @@ export class Product {
                              .replaceAll("'",'') 
         
     }
-
+    
+    
 }

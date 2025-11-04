@@ -72,18 +72,24 @@ export class ProductsService {
   
   async update(id: string, updateProductDto: UpdateProductDto) {
      
-     let product : Product ;
-     product = this.productRepository.preload({
-        id : id,
-        ...updateProductDto
-     });   
+     try {
+      
+         const product = await this.productRepository.preload({
+            id : id,
+            ...updateProductDto
+         });   
 
-     if (!product){
-         throw new NotFoundException(` Product with id ${id} not found!`)
+         if (!product){
+               throw new NotFoundException(` Product with id ${id} not found!`)
+         }
+         
+         await this.productRepository.save(product);
+
+         return product;
+      
+     } catch (error) {      
+       this.handleExceptions(error);
      }
-     
-     await this.productRepository.save(product);
-
 
   }
 
