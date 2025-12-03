@@ -4,27 +4,31 @@
 
 ## Descripcion
 
-  Proyecto del curso.  
+Proyecto del curso.
 
 ## Project instalación
 
 Ubicar directorio donde se creará el proyecto.
+
 ```cmd
    nest new teslo-shop
 ```
 
-Which package manager would you ❤️  to use? 
+Which package manager would you ❤️ to use?
+
 ```cmd
    npm
 ```
 
-Ejecutar el proyecto 
+Ejecutar el proyecto
+
 ```cmd
    npm run start:dev
 ```
 
 Abrir el visual code y proyecto donde procedes a :
 Eliminar los siguientes archivos de la carpeta src
+
 ```
 - archivo de prueba.
 - archivo controlador.
@@ -34,35 +38,40 @@ Solo dejar module y main
 ```
 
 Iniciar base de datos en postgres mediante DOCKER COMPOSE
+
 ```cmd
-   docker-compose up -d 
+   docker-compose up -d
 ```
 
 Instalar paquetes para el manejo de variables de entrono en nest
+
 ```cmd
-   npm i @nestjs/config 
+   npm i @nestjs/config
 ```
 
 Instalar paquetes ORM base de datos
+
 ```cmd
-   npm install --save @nestjs/typeorm typeorm 
+   npm install --save @nestjs/typeorm typeorm
 ```
 
 Instalar driver postgres
+
 ```cmd
-   npm install --save pg 
+   npm install --save pg
 ```
 
 Se instalan Librerías externas útiles para el manejo de validaciones DTO
+
 ```cmd
-   npm i class-validator class-transformer 
+   npm i class-validator class-transformer
 ```
 
 Se instalan libreria uuid
-```cmd
-   npm i uuid 
-```
 
+```cmd
+   npm i uuid
+```
 
 Luego se copia el siguiente codigo en el main.ts
 
@@ -72,5 +81,5 @@ app.useGlobalPipes(
      whitelist: true,
      forbidNonWhitelisted: true,
    })
-); 
+);
 ```
